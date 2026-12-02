@@ -277,6 +277,10 @@ test-unit target=default-target features="" runner="test":
 test-loom:
     {{ set-env-command }}RUSTFLAGS='--cfg loom'; {{ cargo-cmd }} test --quiet -p hyperlight-common --lib {{ target-triple-flag }} virtq::concurrency::
 
+# runs Kani proofs for packed-ring cursor advancement and descriptor-event notification
+kani:
+    cargo kani -p hyperlight-common --lib --no-default-features
+
 # runs tests that requires being run separately, for example due to global state
 test-isolated target=default-target features="" :
     {{ if os() == "windows" { 'just test-surrogate-directory ' + target + ' "' + features + '"' } else { "" } }}

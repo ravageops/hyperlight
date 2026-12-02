@@ -53,7 +53,7 @@ hyperlight-component-csharp = { path = "src/hyperlight_component_csharp", versio
 
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "deny"
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(loom)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)', 'cfg(loom)'] }
 
 # this will generate symbols for release builds
 # so is handy for debugging issues in release builds
